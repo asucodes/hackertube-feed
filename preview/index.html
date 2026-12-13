@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" data-ht-preview="1" dark>
+<head>
+  <meta charset="utf-8">
+  <title>HackerTube Feed preview</title>
+  <link rel="stylesheet" href="../src/content.css">
+  <style>
+    html, body { margin: 0; background: #0f0f0f; color: #f1f1f1; font-family: Roboto, Arial, sans-serif; }
+    #masthead {
+      position: relative;
+      z-index: 1900;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      background: #0f0f0f;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .fake {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      padding: 24px;
+    }
+    .fake div {
+      height: 180px;
+      border-radius: 12px;
+      background: #1a1a1a;
+    }
+  </style>
+</head>
+<body>
+  <header id="masthead">YouTube</header>
+  <div class="fake" aria-hidden="true">
+    <div></div><div></div><div></div><div></div>
+  </div>
+  <script src="../src/lib.js"></script>
+  <script src="../src/content.js"></script>
+</body>
+</html>
