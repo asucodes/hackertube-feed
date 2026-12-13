@@ -1,0 +1,450 @@
+html.ht-on,
+html.ht-on body {
+  overflow: hidden !important;
+}
+
+html.ht-on ytd-page-manager,
+html.ht-on #guide,
+html.ht-on ytd-mini-guide-renderer,
+html.ht-on tp-yt-app-drawer#guide {
+  visibility: hidden !important;
+}
+
+#ht-root,
+#ht-pop {
+  --ht-bg: #ffffff;
+  --ht-bg-2: #f2f2f2;
+  --ht-text: #0f0f0f;
+  --ht-muted: #606060;
+  --ht-line: rgba(0, 0, 0, 0.08);
+  --ht-chip: #f2f2f2;
+  --ht-accent: #ff6a1a;
+  --ht-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+  color: var(--ht-text);
+  font-family: Roboto, Arial, Helvetica, sans-serif;
+  color-scheme: light;
+}
+
+#ht-root.ht-dark,
+#ht-pop.ht-dark {
+  --ht-bg: #0f0f0f;
+  --ht-bg-2: #272727;
+  --ht-text: #f1f1f1;
+  --ht-muted: #aaaaaa;
+  --ht-line: rgba(255, 255, 255, 0.1);
+  --ht-chip: #272727;
+  --ht-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  color-scheme: dark;
+}
+
+#ht-root {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1800;
+  background: var(--ht-bg);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+#ht-root button,
+#ht-pop button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+#ht-pop-back {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  background: rgba(0, 0, 0, 0.62);
+}
+
+#ht-pop {
+  position: fixed;
+  z-index: 2147483647;
+  box-sizing: border-box;
+  background: var(--ht-bg);
+  color: var(--ht-text);
+  border: 1px solid var(--ht-line);
+  border-radius: 16px;
+  box-shadow: var(--ht-shadow);
+  padding: 20px 20px 16px;
+}
+
+#ht-pop.ht-pop--modal {
+  top: 50%;
+  left: 50%;
+  width: min(420px, calc(100vw - 32px));
+  transform: translate(-50%, -50%);
+}
+
+#ht-pop.ht-pop--toast {
+  right: 16px;
+  width: min(360px, calc(100vw - 32px));
+}
+
+#ht-pop .ht-x {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--ht-muted);
+}
+
+#ht-pop .ht-x:hover {
+  background: var(--ht-chip);
+  color: var(--ht-text);
+}
+
+.ht-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-size: 15px;
+}
+
+.ht-logo b {
+  color: var(--ht-accent);
+  font-weight: 700;
+}
+
+.ht-pop-title {
+  margin: 14px 36px 0 0;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.ht-pop-body {
+  margin: 8px 0 0;
+  color: var(--ht-muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.ht-stat {
+  display: inline-flex;
+  margin: 12px 0 0;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--ht-bg-2);
+  color: var(--ht-text);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ht-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+#ht-root .ht-btn,
+#ht-pop .ht-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 42px;
+  border-radius: 10px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+#ht-root .ht-btn--primary,
+#ht-pop .ht-btn--primary {
+  background: var(--ht-accent);
+  color: #fff;
+}
+
+#ht-root .ht-btn--primary:hover,
+#ht-pop .ht-btn--primary:hover {
+  filter: brightness(1.06);
+}
+
+#ht-root .ht-btn--primary:focus-visible,
+#ht-pop .ht-btn--primary:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+#ht-root .ht-btn--ghost,
+#ht-pop .ht-btn--ghost {
+  background: var(--ht-chip);
+  color: var(--ht-text);
+}
+
+#ht-root.ht-dark .ht-btn--ghost:hover,
+#ht-pop.ht-dark .ht-btn--ghost:hover,
+#ht-root.ht-light .ht-btn--ghost:hover,
+#ht-pop.ht-light .ht-btn--ghost:hover {
+  filter: brightness(1.08);
+}
+
+#ht-root .ht-btn--text,
+#ht-pop .ht-btn--text {
+  min-height: 32px;
+  background: transparent;
+  color: var(--ht-muted);
+  font-weight: 500;
+  font-size: 13px;
+}
+
+#ht-root .ht-btn--text:hover,
+#ht-pop .ht-btn--text:hover {
+  color: var(--ht-text);
+}
+
+.ht-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 20px;
+  background: color-mix(in srgb, var(--ht-bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--ht-line);
+}
+
+.ht-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#ht-root .ht-chip {
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ht-muted);
+  background: transparent;
+}
+
+#ht-root .ht-chip:hover {
+  color: var(--ht-text);
+}
+
+#ht-root .ht-chip[aria-pressed="true"],
+#ht-root .ht-chip[aria-pressed="true"]:hover {
+  background: var(--ht-text);
+  color: var(--ht-bg);
+}
+
+.ht-switch-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  color: var(--ht-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+#ht-root .ht-switch {
+  width: 40px;
+  height: 22px;
+  border-radius: 99px;
+  background: var(--ht-accent);
+  position: relative;
+  flex: none;
+  padding: 0;
+}
+
+.ht-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 20px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.ht-note {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 12px 20px 0;
+  color: var(--ht-muted);
+  font-size: 12.5px;
+}
+
+.ht-grid {
+  max-width: 1600px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 28px 16px;
+  padding: 16px 20px 28px;
+}
+
+.ht-card {
+  min-width: 0;
+}
+
+.ht-card:has(.ht-open:focus-visible) {
+  outline: 2px solid var(--ht-accent);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+.ht-open {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ht-open:focus-visible {
+  outline: none;
+}
+
+.ht-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+}
+
+.ht-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ht-thumb img {
+    transition: transform 180ms ease;
+  }
+
+  .ht-card:hover .ht-thumb img {
+    transform: scale(1.035);
+  }
+}
+
+.ht-dur {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.ht-title {
+  margin: 10px 0 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ht-query {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.ht-channel,
+.ht-sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ht-muted);
+}
+
+.ht-status {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 4px 20px 32px;
+  color: var(--ht-muted);
+  font-size: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+#ht-root .ht-status .ht-btn {
+  width: auto;
+  min-height: 34px;
+  padding: 0 12px;
+}
+
+.ht-sentinel {
+  height: 1px;
+}
+
+.ht-skel .ht-thumb,
+.ht-skel .ht-line {
+  background: linear-gradient(90deg, var(--ht-bg-2), color-mix(in srgb, var(--ht-bg-2) 55%, var(--ht-bg)), var(--ht-bg-2));
+  background-size: 200% 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ht-skel .ht-thumb,
+  .ht-skel .ht-line {
+    animation: ht-shimmer 1.2s ease-in-out infinite;
+  }
+}
+
+.ht-skel .ht-line {
+  height: 12px;
+  margin-top: 10px;
+  border-radius: 6px;
+}
+
+.ht-skel .ht-line.short {
+  width: 55%;
+}
+
+@keyframes ht-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+#ht-root ::selection,
+#ht-pop ::selection {
+  background: rgba(255, 106, 26, 0.35);
+}
+
+#ht-root a:focus-visible,
+#ht-root button:focus-visible,
+#ht-pop button:focus-visible,
+#ht-pop a:focus-visible {
+  outline: 2px solid var(--ht-accent);
+  outline-offset: 2px;
+}
+
+.ht-card:has(.ht-open:focus-visible) a.ht-open:focus-visible {
+  outline: none;
+}
