@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HackerTube Feed</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <img src="../icons/icon32.png" width="22" height="22" alt="">
+    <span class="word">Hacker<b>Tube</b></span>
+    <span class="state" id="state">Off</span>
+  </header>
+  <p class="lead">Swap the YouTube home feed for videos Hacker News has recommended. Playback stays on YouTube.</p>
+  <label class="row">
+    <span>HackerTube feed</span>
+    <input class="switch" id="feed" type="checkbox">
+  </label>
+  <label class="row">
+    <span>Ask every time YouTube opens</span>
+    <input class="switch" id="ask" type="checkbox">
+  </label>
+  <label class="row">
+    <span>Search the catalog</span>
+    <input class="switch" id="catalog" type="checkbox">
+  </label>
+  <p class="hint">YouTube’s search box uses the HackerTube catalog. Videos still play on YouTube.</p>
+  <p class="section">Topics</p>
+  <p class="hint">The home feed stays inside the ones you pick. Leave them all off for the whole catalog.</p>
+  <div id="topics" class="topics"></div>
+  <p class="pause" id="pause" hidden></p>
+  <button class="text" id="resume" type="button" hidden>Resume prompts</button>
+  <a class="site" id="site" href="https://hackertube.org/" target="_blank" rel="noopener">Open hackertube.org</a>
+  <p class="fine">Rankings from HackerTube and the open-index/hacker-news dataset, ODC-By 1.0. Not affiliated with YouTube or Hacker News.</p>
+  <script src="lib.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
